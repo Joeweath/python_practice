@@ -4,6 +4,7 @@ services = [
     {"name": "notifications", "expected": "3.0.0", "actual": ""},
 ]
 
+#Day 00 questions
 # Variables, strings, and conditionals
 # 1. Format a release message. Create variables for a service named booking, an expected version of 1.4.0, and an actual version of 1.3.9. Use one f-string to print booking | expected 1.4.0 | actual 1.3.9.
 # 2. Predict the output before running it. What does this print, and why? What would you change so is_match is True?
@@ -25,10 +26,38 @@ services = [
 # 6. Loop through the services. Print the name and expected version of every service in services. Add a fourth service and confirm your loop picks it up without any changes.
 services.append({"name": "equipment", "expected": "1.2.0", "actual": "1.2.0"})
 
-for service in services:
-    print(service["name"], service["expected"])
+# for service in services:
+#     print(service["name"], service["expected"])
 # 7. Bring the pieces together. Inside your loop, apply the rules from Question 4. Print one line per service in the format booking: PASS.
+
 # 8. Count the results. Add counters for passes, failures, and errors. After the loop, print one summary line. Change the payments actual version to match and verify that the summary updates.
 # Functions
 # 9. Return a status. Write check_version(expected, actual) so it returns "PASS", "FAIL", or "ERROR". Call it three times, once for each outcome, and print the returned value outside the function.
+# status = ""
+# def check_version(expected, actual):
+#     if expected == actual:
+#         status = "PASS"
+#     elif len(expected) < 1 or len(actual) < 1:
+#         status = "ERROR"
+#     else: status = "FAIL"
+#     return status
+
+# for service in services:
+    
+#     print(f"{service["name"]}: {check_version(service["expected"], service["actual"])}")
 # 10. Use the function in your checker. Update Question 8 so the loop calls check_version() for each service. Keep the result lines and summary working. T
+
+
+#Day 01 questions
+# 5 min · Read the error. Run int("unknown") by itself. What exception appears? If the line was retry_count = int("unknown"), would the assignment finish?
+# int("unknown") - ValueError: invalid literal for int() with base 10: 'unknown'
+# 8 min · Catch the error. Ask for a number and try converting it to an integer. Catch the specific exception and print Please enter a whole number. Try hello and 3. Make sure the success message only appears for valid input.
+
+while True:
+    try:
+        x = int(input("Please enter a whole number: "))
+        break
+    except:
+        print("x must be a whole number")
+print(f"x is {x}")
+# 7 min · Test a boundary. Predict what int("-1") and int("0") do, then run them. If zero retries is allowed and negative retries are invalid, where in your code would you check that rule?
