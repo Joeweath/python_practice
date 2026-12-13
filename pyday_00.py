@@ -1,8 +1,18 @@
-services = [
-    {"name": "booking", "expected": "1.4.0", "actual": "1.4.0"},
-    {"name": "payments", "expected": "2.1.0", "actual": "2.0.0"},
-    {"name": "notifications", "expected": "3.0.0", "actual": ""},
-]
+from pathlib import Path, PurePath
+import json
+
+raw = '{"version": "2.0"}'
+
+def main():
+    version = json.loads(raw)
+    print(type(version), version["version"])
+
+
+# services = [
+#     {"name": "booking", "expected": "1.4.0", "actual": "1.4.0"},
+#     {"name": "payments", "expected": "2.1.0", "actual": "2.0.0"},
+#     {"name": "notifications", "expected": "3.0.0", "actual": ""},
+# ]
 
 #Day 00 questions
 # Variables, strings, and conditionals
@@ -24,7 +34,7 @@ services = [
 #     print("ERROR")
 # 5. Read from a list of dictionaries. Print the name and actual version of payments by accessing its record in services.
 # 6. Loop through the services. Print the name and expected version of every service in services. Add a fourth service and confirm your loop picks it up without any changes.
-services.append({"name": "equipment", "expected": "1.2.0", "actual": "1.2.0"})
+# services.append({"name": "equipment", "expected": "1.2.0", "actual": "1.2.0"})
 
 # for service in services:
 #     print(service["name"], service["expected"])
@@ -53,11 +63,17 @@ services.append({"name": "equipment", "expected": "1.2.0", "actual": "1.2.0"})
 # int("unknown") - ValueError: invalid literal for int() with base 10: 'unknown'
 # 8 min · Catch the error. Ask for a number and try converting it to an integer. Catch the specific exception and print Please enter a whole number. Try hello and 3. Make sure the success message only appears for valid input.
 
-while True:
-    try:
-        x = int(input("Please enter a whole number: "))
-        break
-    except:
-        print("x must be a whole number")
-print(f"x is {x}")
-# 7 min · Test a boundary. Predict what int("-1") and int("0") do, then run them. If zero retries is allowed and negative retries are invalid, where in your code would you check that rule?
+# while True:
+#     try:
+#         x = int(input("Please enter a whole number: "))
+#         break
+#     except ValueError:
+#         print("x must be a whole number")
+# print(f"x is {x}")
+# # 7 min · Test a boundary. Predict what int("-1") and int("0") do, then run them. If zero retries is allowed and negative retries are invalid, where in your code would you check that rule?
+# cwd = Path.cwd()
+# test_name = Path("samples/release.json")
+# print(test_name.name)
+
+main()
+
