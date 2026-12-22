@@ -1,11 +1,14 @@
 from pathlib import Path, PurePath
 import json
 
-raw = '{"version": "2.0"}'
+raw = '{"version": "2.1"}'
 
-def main():
-    version = json.loads(raw)
-    print(type(version), version["version"])
+def test_version():
+    parsed = json.loads(raw)
+    # print(type(parsed), parsed["version"])
+
+    assert parsed["version"].strip() == "2.1"
+
 
 
 # services = [
@@ -75,5 +78,5 @@ def main():
 # test_name = Path("samples/release.json")
 # print(test_name.name)
 
-main()
+test_version()
 
