@@ -27,7 +27,7 @@ def test_main():
     except json.JSONDecodeError:
         print("invalid json format or syntax error")
 
-    assert isinstance(p_file, object)
+    assert isinstance(p_file, dict)
     assert isinstance(r_file, str)
 
 

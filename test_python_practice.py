@@ -7,7 +7,7 @@ def test_version():
     parsed = json.loads(raw)
     # print(type(parsed), parsed["version"])
 
-    assert parsed["version"].strip() == "2.1"
+    assert parsed["version"].strip() == " 2.1 "
 
 
 
