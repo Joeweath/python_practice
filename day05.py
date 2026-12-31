@@ -93,4 +93,4 @@ def classify_job(job):
 
 
 for job in test_jobs:
-    print(classify_job(job))
+    print(classify_job(job)) 
